@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Lộ trình BK</title>
+<meta name="claude:search" content="Công cụ cho sinh viên Bách khoa TP.HCM: nhập PDF chương trình đào tạo để trích xuất môn học, kéo thả lập kế hoạch từng học kỳ có kiểm tra môn tiên quyết, tính GPA hệ 4 và hệ 10, và tự xếp thời khóa biểu từ dữ liệu đăng ký môn. Giao diện xanh dương, dạng bảng học kỳ và lưới tuần. Course planner, GPA calculator, timetable maker.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band">
+  <div class="in head">
+    <div class="who">
+      <h1>Lộ trình BK</h1>
+      <p id="prog"></p>
+    </div>
+    <div class="sum" id="sum" aria-live="polite"></div>
+    <div class="acts">
+      <label class="btn main" id="drop" tabindex="0">Nhập PDF chương trình đào tạo<input id="pdf" type="file" accept="application/pdf,.pdf" hidden></label>
+      <button class="btn ghost" data-act="undo" id="undo">Hoàn tác</button>
+      <button class="btn ghost" data-act="backup">Sao lưu</button>
+    </div>
+  </div>
+  <nav class="in tabs" role="tablist" aria-label="Phần của công cụ">
+    <a role="tab" href="#ke-hoach">Kế hoạch</a>
+    <a role="tab" href="#diem">Điểm và GPA</a>
+    <a role="tab" href="#tkb">Thời khóa biểu</a>
+    <a role="tab" href="#khoi">Khối kiến thức</a>
+  </nav>
+</header>
+<div id="note" class="in" role="status"></div>
+<main class="in">
+  <section id="v-ke-hoach" role="tabpanel"></section>
+  <section id="v-diem" role="tabpanel" hidden></section>
+  <section id="v-tkb" role="tabpanel" hidden></section>
+  <section id="v-khoi" role="tabpanel" hidden></section>
+</main>
+<footer class="in">
+  <p>Công cụ do sinh viên tự dùng, không phải trang chính thức của trường. Kết quả để tham khảo; điểm và điều kiện đăng ký chính thức xem trên MyBK. File PDF và điểm chỉ nằm trong trình duyệt này, không gửi đi đâu.</p>
+</footer>
+<dialog id="dlg"><div id="dlgin"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="dropveil" hidden>Thả file PDF vào đây</div>
+<script src="core.js"></script>
+<script src="sample-data.js"></script>
+<script src="tkb.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
